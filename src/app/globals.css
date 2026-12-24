@@ -255,3 +255,19 @@ html[data-wait] .card-art { content-visibility: hidden; }
   &::placeholder { color: var(--color-soft); }
   &:hover { border-color: rgb(255 255 255 / 0.5); }
 }
+
+/* Shown by Going. It waits a moment, so pages that open at once never flash it. */
+.going {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  height: 3px;
+  background: var(--tint);
+  transform-origin: left;
+  animation: going 8s 120ms cubic-bezier(0.1, 0.8, 0.2, 1) both;
+}
+@keyframes going { from { transform: scaleX(0); } to { transform: scaleX(0.95); } }
+@media (prefers-reduced-motion: reduce) {
+  .going { animation: going-still 1ms 120ms both; }
+  @keyframes going-still { from { opacity: 0; } to { opacity: 1; } }
+}

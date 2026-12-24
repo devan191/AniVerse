@@ -1,5 +1,6 @@
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import { EarlyFilters } from "@/components/early-filters";
+import { Going } from "@/components/going";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader, TabBar } from "@/components/site-header";
 
@@ -10,6 +11,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
         Skip to content
       </a>
       <EarlyFilters />
+      <Suspense><Going /></Suspense>
       <SiteHeader />
       <main id="main" tabIndex={-1} className="outline-none">{children}</main>
       <SiteFooter />

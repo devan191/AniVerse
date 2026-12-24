@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AccountLink } from "./account-link";
+import { IntentLink } from "./intent-link";
 import { SearchButton } from "./search-button";
 
 const LINKS = [["/browse", "Browse"], ["/calendar", "Calendar"], ["/library", "My list"]] as const;
@@ -11,7 +12,7 @@ export function SiteHeader() {
         <Link href="/" className="title-type mr-6 py-2 text-[1.45rem]">AniVerse</Link>
         <nav aria-label="Main" className="mr-auto hidden md:flex">
           {LINKS.map(([href, name]) => (
-            <Link key={href} href={href} prefetch={false} className="grid min-h-11 place-items-center rounded-full px-4 font-bold text-ink/85 hover:bg-white/12 hover:text-ink">{name}</Link>
+            <IntentLink key={href} href={href} whole={href === "/browse"} className="grid min-h-11 place-items-center rounded-full px-4 font-bold text-ink/85 hover:bg-white/12 hover:text-ink">{name}</IntentLink>
           ))}
         </nav>
         <span className="mr-auto md:hidden" />
@@ -36,10 +37,10 @@ export function TabBar() {
       <ul className="grid grid-cols-4">
         {Object.entries(ICONS).map(([href, [name, path]]) => (
           <li key={href}>
-            <Link href={href} prefetch={false} className="grid min-h-14 justify-items-center gap-0.5 pt-2 pb-1.5 text-xs font-bold text-ink/85">
+            <IntentLink href={href} whole={href === "/browse"} className="grid min-h-14 justify-items-center gap-0.5 pt-2 pb-1.5 text-xs font-bold text-ink/85">
               <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" aria-hidden><path d={path} /></svg>
               {name}
-            </Link>
+            </IntentLink>
           </li>
         ))}
       </ul>

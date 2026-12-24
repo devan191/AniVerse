@@ -176,3 +176,17 @@ for (const path of ["/", "/title/steins-gate", "/title/monster", "/calendar"]) {
     expect(moved.reduce((sum, { by }) => sum + by, 0), JSON.stringify(moved)).toBeLessThan(0.05);
   });
 }
+
+test("a click on a slow page is answered at once", async ({ page }) => {
+  await page.goto("/calendar");
+  await page.waitForLoadState("load");
+  let answer = () => {};
+  const held = new Promise<void>((resolve) => { answer = resolve; });
+  await page.route(/\/browse\?.*_rsc=/, async (route) => { await held; await route.continue(); });
+  await page.route(/\/browse$/, async (route) => { await held; await route.continue(); });
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Browse" }).click();
+  await expect(page.locator(".going")).toBeVisible();
+  answer();
+  await expect(page).toHaveURL(/\/browse$/);
+  await expect(page.locator(".going")).toHaveCount(0);
+});
