@@ -26,6 +26,10 @@ describe("search", () => {
     expect((await search("MONSTER"))[0]?.title).toBe("Monster");
     expect((await search("deja vu")).length).toBeGreaterThan(0);
   });
+  it("finds a name without its colons, dashes and slashes", async () => {
+    for (const [query, slug] of [["hero academia more", "my-hero-academia-more"], ["fate stay night", "fate-stay-night"], ["rezero", "re-zero"], ["k on", "k-on"]] as const)
+      expect((await search(query)).some((found) => found.slug.startsWith(slug)), query).toBe(true);
+  });
   it("marks films that play here", async () => {
     expect((await search("wing it"))[0]).toMatchObject({ slug: "wing-it", playable: true });
   });

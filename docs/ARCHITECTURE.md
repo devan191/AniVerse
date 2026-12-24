@@ -145,6 +145,7 @@ does not exist.
 | A copy of the catalogue ships with the code | A new checkout, tests and builds work without a server or the internet | 6 MB in the repository, renewed by hand |
 | Artwork loaded from Kitsu through Vercel's network (`/art`), with no copies of our own | We hold no rights to it, and image processing has tight free limits. Straight from Kitsu, pictures took up to 22 s in India, because they came from Frankfurt | We depend on their server, and pictures count towards Vercel's free 100 GB a month |
 | Every site's score shown apart, on its own scale | Mixing them would hide who voted and how many | More numbers to read |
+| Anime that the open dataset lists twice, or bundles together, are matched by name, year and length in every update (`pipeline/sources/same.ts`) | Timelines showed blank cards for anime that have a page | An unusual name can still go unmatched, and then shows as "Not in our catalogue" |
 | IMDb, Rotten Tomatoes and Metacritic scores only as recorded in Wikidata | IMDb forbids republishing its files in an online database. Wikidata is public domain | Few titles have one, and some are years old, so each shows its date |
 | AniList and MyAnimeList linked, not copied | AniList bars sites where people keep anime lists. MyAnimeList needs a key and an agreement | One click to see those scores |
 | Accounts in our own database | No second service, no limits on users | Password resets need a mail server once deployed |

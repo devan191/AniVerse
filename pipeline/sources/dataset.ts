@@ -6,12 +6,14 @@
 import { zstdDecompressSync } from "node:zlib";
 import type { AnimeSeason, AnimeType } from "../../src/lib/types.ts";
 import { get } from "./request.ts";
+import { sameAs } from "./same.ts";
 
 const ADDRESS = "https://github.com/manami-project/anime-offline-database/releases/download/latest/anime-offline-database-minified.json.zst";
 
 type Entry = {
   sources: string[];
   title: string;
+  synonyms: string[];
   type: AnimeType;
   episodes: number;
   animeSeason: { season: AnimeSeason | "UNDEFINED"; year?: number };
@@ -37,6 +39,8 @@ export type DatasetFact = {
   related: OtherAnime[];
 };
 
+/** Seconds. */
+const LONG = 1200;
 const NOT_A_SHOW = /\b(CMs?|PVs?|promo|commercials?|recaps?|soushuuhen)\b/i;
 export const isAdvert = (title: string) => NOT_A_SHOW.test(title);
 
@@ -48,11 +52,21 @@ export async function dataset(): Promise<Map<number, DatasetFact>> {
   const { data, lastUpdate } = JSON.parse(zstdDecompressSync(file).toString()) as { data: Entry[]; lastUpdate: string };
   if (data.length < 30_000) throw new Error(`The open dataset has only ${data.length} entries`);
   const bySource = new Map(data.flatMap((entry) => entry.sources.map((url) => [url, entry] as const)));
+  // Only full-length ones: a short extra often carries the name of the anime it belongs to.
+  const kitsus = sameAs(data.filter((entry) => kitsuId(entry) && (entry.duration?.value ?? LONG) >= LONG && !isAdvert(entry.title)));
   const facts = new Map<number, DatasetFact>();
   for (const entry of data) {
     const id = kitsuId(entry);
     if (!id) continue;
-    const others = new Set(entry.relatedAnime.map((url) => bySource.get(url)).filter((other) => other && other !== entry) as Entry[]);
+    const others = new Set<Entry>();
+    const strangers: Entry[] = [];
+    for (const other of new Set(entry.relatedAnime.flatMap((url) => bySource.get(url) ?? []))) {
+      const listed = kitsuId(other) ? [other] : kitsus.find(other);
+      for (const one of listed) others.add(one);
+      if (!listed.length && !strangers.some((one) => kitsus.same(one, other))) strangers.push(other);
+    }
+    for (const other of strangers) others.add(other);
+    others.delete(entry);
     facts.set(id, {
       tags: entry.tags,
       studios: entry.studios.slice(0, 3),
@@ -70,7 +84,7 @@ export async function dataset(): Promise<Map<number, DatasetFact>> {
         type: other.type,
         episodes: other.episodes || null,
         // Leaves out music videos, adverts and entries whose name is not settled.
-        major: (other.duration?.value ?? 0) >= 1200 && !/\?\?|●/.test(other.title) && !isAdvert(other.title),
+        major: (other.duration?.value ?? 0) >= LONG && !/\?\?|●/.test(other.title) && !isAdvert(other.title),
       })),
     });
   }

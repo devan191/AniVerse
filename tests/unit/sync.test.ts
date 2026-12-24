@@ -68,6 +68,19 @@ describe("an update", () => {
     });
   });
 
+  it("keeps timelines linked through later updates of every kind", async () => {
+    const part = (id: number | null, title: string) => ({ id, title, released: "2026", type: "SPECIAL" as const, episodes: 1, major: true });
+    world.open.set(1, { ...tags(), related: [part(null, "Show Two"), part(3, "Show 3")] });
+    await run();
+    expect((await getDetails("show-1"))!.related.map((r) => [r.title, r.slug])).toEqual(expect.arrayContaining([["Show Two", null]]));
+    // The open dataset now says what "Show Two" stands for.
+    world.open.set(1, { ...tags(), related: [part(2, "Show 2"), part(3, "Show 3")] });
+    for (const job of ["daily", "airing", "daily", "full"] as const) {
+      await run(job);
+      expect((await getDetails("show-1"))!.related.map((r) => r.slug).sort(), job).toEqual(["show-2", "show-3"]);
+    }
+  });
+
   it("writes nothing when nothing has changed", async () => {
     const before = await db.select({ id: anime.id, at: anime.changedAt }).from(anime).orderBy(anime.id);
     expect(await run()).toMatchObject({ checked: 40, added: [], changed: [] });

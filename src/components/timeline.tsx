@@ -29,7 +29,7 @@ export function Timeline({ title, related }: { title: Anime; related: Related[] 
               <span className={`absolute top-0 left-0 size-4 rounded-full ${current ? "bg-tint shadow-[0_0_1.2rem_var(--tint)]" : "bg-white"}`} />
             </span>
             <span className={`card-art block w-32 ${current ? "outline-3 outline-offset-3 outline-tint" : ""}`}>
-              {known ? <Poster title={known} sizes="128px" /> : <span className="grid size-full place-items-center bg-white/8 p-3 text-center text-sm text-soft">No artwork yet</span>}
+              {known ? <Poster title={known} sizes="128px" /> : <span className="grid size-full place-items-center bg-white/8 p-3 text-center text-sm text-soft">Not in our catalogue</span>}
             </span>
             <span className="mt-3 line-clamp-3 w-36 text-sm leading-snug font-bold">{part.title}</span>
             <span className="mt-1 block w-36 text-sm text-soft">{part.type === "MOVIE" || !part.episodes ? typeName(part.type) : episodeCount(part.episodes)}{current && ", this page"}</span>

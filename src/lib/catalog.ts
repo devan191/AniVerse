@@ -261,14 +261,22 @@ export const getServices = kept("services", async () =>
 /** 4 for the whole name, 3 for its beginning, 2 for the start of a word in it, 1 for anywhere. "names" holds one name a line. */
 const matches = (names: string, q: string) => (names.includes(`\n${q}\n`) ? 4 : names.includes(`\n${q}`) ? 3 : names.includes(` ${q}`) ? 2 : names.includes(q) ? 1 : 0);
 
+/** Left out when comparing, so that "academia more" finds "Academia: More" and "rezero" finds "Re:ZERO". */
+const MARKS = " !\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~‐–—‘’“”…・·☆★♥♡×、。「」『』！？：〜～";
+const bare = (text: string) => [...text].filter((letter) => !MARKS.includes(letter)).join("");
+
 export async function search(query: string, size = 8) {
   const q = fold(query.trim());
   if (!q) return [];
+  const short = bare(q);
   const at = (part: string) => sql`position(${part} in ${card.names}) > 0`;
-  const rank = sql<number>`case when ${at(`\n${q}\n`)} then 4 when ${at(`\n${q}`)} then 3 when ${at(` ${q}`)} then 2 else 1 end`;
+  // Three letters without their spaces turn up in the middle of too many names, so those must begin one.
+  const atBare = (part: string) => (short ? sql`position(${part} in translate(${card.names}, ${MARKS}, '')) > 0` : sql`false`);
+  const loosely = atBare(short.length > 3 ? short : `\n${short}`);
+  const rank = sql<number>`case when ${at(`\n${q}\n`)} or ${atBare(`\n${short}\n`)} then 4 when ${at(`\n${q}`)} or ${atBare(`\n${short}`)} then 3 when ${at(` ${q}`)} then 2 else 1 end`;
   const rows = await (await getDb())
     .select({ slug: card.slug, title: card.title, native: card.native, year: card.year, poster: card.poster, score: card.score, type: card.type, rank })
-    .from(card).where(at(q)).orderBy(desc(rank), byPopularity).limit(size);
+    .from(card).where(sql`${at(q)} or ${loosely}`).orderBy(desc(rank), byPopularity).limit(size);
   const titles = rows.map((t) => ({ ...t, poster: sizedUrl(t.poster[0]!, "list"), type: typeName(t.type), playable: false }));
   const films = getFilms().map((f) => ({
     slug: f.slug, title: f.title, native: f.native, year: f.year as number | null, poster: `${f.stills[0]!.base}-320.webp`,
