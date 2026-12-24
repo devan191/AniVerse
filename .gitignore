@@ -1,0 +1,19 @@
+node_modules/
+.next/
+out/
+coverage/
+test-results/
+test-results-mail/
+playwright-report/
+.lighthouseci/
+.cache/
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+.DS_Store
+
+# Local film copies for development
+/public/video/
+/.data/

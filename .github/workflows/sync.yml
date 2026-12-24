@@ -1,0 +1,38 @@
+name: Update the catalogue
+on:
+  schedule:
+    # Not on the hour, when GitHub is busiest and starts jobs late.
+    - cron: "17 */3 * * *"
+    - cron: "43 1 * * *"
+  workflow_dispatch:
+    inputs:
+      job:
+        description: What to update
+        type: choice
+        options: [airing, daily, full]
+        default: airing
+permissions:
+  contents: read
+# One at a time. A second one waits for the first instead of stopping it halfway.
+concurrency:
+  group: catalogue
+  cancel-in-progress: false
+jobs:
+  sync:
+    # Does nothing until the site has a database and an address.
+    if: vars.SITE_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      JOB: ${{ inputs.job || (github.event.schedule == '43 1 * * *' && 'daily') || 'airing' }}
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      SYNC_SECRET: ${{ secrets.SYNC_SECRET }}
+      SITE_URL: ${{ vars.SITE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      # Without this check a missing secret would fill a database that disappears with the job.
+      - run: test -n "$DATABASE_URL" || { echo "::error::Set the DATABASE_URL secret."; exit 1; }
+      - run: npm run sync -- "$JOB"

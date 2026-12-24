@@ -1,0 +1,919 @@
+[
+ {
+  "slug": "morevna",
+  "title": "Morevna",
+  "native": null,
+  "year": 2017,
+  "maker": "Morevna Project",
+  "synopsis": "A Russian fairy tale rebuilt as science fiction anime. Ivan is told he may open any door in the castle except one, so of course he opens it. Behind it waits a machine that has been locked away for good reason.",
+  "sound": "English",
+  "duration": 618,
+  "licence": {
+   "name": "CC BY-SA 4.0",
+   "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "credit": "Morevna Episode 3 by Morevna Project",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Morevna_Episode_3.0.2_(English).webm",
+  "stills": [
+   {
+    "base": "/media/morevna/e67cacbc",
+    "widths": [
+     320,
+     480,
+     640,
+     854
+    ],
+    "width": 854,
+    "height": 480,
+    "color": "#b8d8f8"
+   },
+   {
+    "base": "/media/morevna/d3750e0f",
+    "widths": [
+     320,
+     480,
+     640,
+     854
+    ],
+    "width": 854,
+    "height": 480,
+    "color": "#b8d8f8"
+   },
+   {
+    "base": "/media/morevna/a98da2d6",
+    "widths": [
+     320,
+     480,
+     640,
+     854
+    ],
+    "width": 854,
+    "height": 480,
+    "color": "#385868"
+   },
+   {
+    "base": "/media/morevna/29e1c254",
+    "widths": [
+     320,
+     480,
+     640,
+     854
+    ],
+    "width": 854,
+    "height": 480,
+    "color": "#385878"
+   }
+  ],
+  "loop": {
+   "webm": "/media/morevna/loop-61798a4f.webm",
+   "mp4": "/media/morevna/loop-14ca9d41.mp4"
+  },
+  "frames": {
+   "src": "/media/morevna/frames-16bdf443.webp",
+   "columns": 10,
+   "count": 88,
+   "every": 7,
+   "width": 176,
+   "height": 100
+  },
+  "sources": [
+   {
+    "label": "1080p",
+    "height": 1080,
+    "type": "video/webm",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a7/Morevna_Episode_3.0.2_%28English%29.webm/Morevna_Episode_3.0.2_%28English%29.webm.1080p.vp9.webm"
+   },
+   {
+    "label": "480p",
+    "height": 480,
+    "type": "video/webm",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a7/Morevna_Episode_3.0.2_%28English%29.webm/Morevna_Episode_3.0.2_%28English%29.webm.480p.vp9.webm"
+   },
+   {
+    "label": "360p",
+    "height": 360,
+    "type": "video/quicktime",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a7/Morevna_Episode_3.0.2_%28English%29.webm/Morevna_Episode_3.0.2_%28English%29.webm.360p.mpeg4.mov"
+   },
+   {
+    "label": "240p",
+    "height": 240,
+    "type": "video/webm",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a7/Morevna_Episode_3.0.2_%28English%29.webm/Morevna_Episode_3.0.2_%28English%29.webm.240p.vp9.webm"
+   }
+  ]
+ },
+ {
+  "slug": "pepper-and-carrot",
+  "title": "Pepper & Carrot: The Potion Contest",
+  "native": null,
+  "year": 2017,
+  "maker": "Morevna Project and David Revoy",
+  "synopsis": "A young witch named Pepper wakes up late for a potion contest she never prepared for. Her cat, Carrot, has already improvised something, and nobody knows what it does.",
+  "sound": "English",
+  "duration": 455,
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "credit": "Directed by Nikolai Mamashev, original art and story by David Revoy",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Morevna_Project_-_Pepper%26Carrot_(animated_comic)_-_Episode_6_-_The_Potion_Contest.webm",
+  "stills": [
+   {
+    "base": "/media/pepper-and-carrot/8cb4e06e",
+    "widths": [
+     320,
+     480,
+     640,
+     854
+    ],
+    "width": 854,
+    "height": 480,
+    "color": "#c8a898"
+   },
+   {
+    "base": "/media/pepper-and-carrot/e9410ccc",
+    "widths": [
+     320,
+     480,
+     640,
+     854
+    ],
+    "width": 854,
+    "height": 480,
+    "color": "#b8a878"
+   },
+   {
+    "base": "/media/pepper-and-carrot/51f4a286",
+    "widths": [
+     320,
+     480,
+     640,
+     854
+    ],
+    "width": 854,
+    "height": 480,
+    "color": "#d8e8c8"
+   },
+   {
+    "base": "/media/pepper-and-carrot/cd1b338b",
+    "widths": [
+     320,
+     480,
+     640,
+     854
+    ],
+    "width": 854,
+    "height": 480,
+    "color": "#984828"
+   }
+  ],
+  "loop": null,
+  "frames": {
+   "src": "/media/pepper-and-carrot/frames-b636f07e.webp",
+   "columns": 10,
+   "count": 90,
+   "every": 5,
+   "width": 176,
+   "height": 100
+  },
+  "sources": [
+   {
+    "label": "1080p",
+    "height": 1080,
+    "type": "video/webm",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/79/Morevna_Project_-_Pepper%26Carrot_%28animated_comic%29_-_Episode_6_-_The_Potion_Contest.webm/Morevna_Project_-_Pepper%26Carrot_%28animated_comic%29_-_Episode_6_-_The_Potion_Contest.webm.1080p.vp9.webm"
+   },
+   {
+    "label": "480p",
+    "height": 480,
+    "type": "video/webm",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/79/Morevna_Project_-_Pepper%26Carrot_%28animated_comic%29_-_Episode_6_-_The_Potion_Contest.webm/Morevna_Project_-_Pepper%26Carrot_%28animated_comic%29_-_Episode_6_-_The_Potion_Contest.webm.480p.vp9.webm"
+   },
+   {
+    "label": "360p",
+    "height": 360,
+    "type": "video/quicktime",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/79/Morevna_Project_-_Pepper%26Carrot_%28animated_comic%29_-_Episode_6_-_The_Potion_Contest.webm/Morevna_Project_-_Pepper%26Carrot_%28animated_comic%29_-_Episode_6_-_The_Potion_Contest.webm.360p.mpeg4.mov"
+   },
+   {
+    "label": "240p",
+    "height": 240,
+    "type": "video/webm",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/79/Morevna_Project_-_Pepper%26Carrot_%28animated_comic%29_-_Episode_6_-_The_Potion_Contest.webm/Morevna_Project_-_Pepper%26Carrot_%28animated_comic%29_-_Episode_6_-_The_Potion_Contest.webm.240p.vp9.webm"
+   }
+  ]
+ },
+ {
+  "slug": "sprite-fright",
+  "title": "Sprite Fright",
+  "native": null,
+  "year": 2021,
+  "maker": "Blender Studio",
+  "synopsis": "Rowdy teenagers hike into a quiet wood and leave a mess behind. The small, cheerful mushroom people who live there have a firm policy on littering.",
+  "sound": "English",
+  "duration": 630,
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "credit": "Sprite Fright by Blender Studio",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sprite_Fright_-_Blender_Open_Movie-full_movie.webm",
+  "stills": [
+   {
+    "base": "/media/sprite-fright/dd0b1cf6",
+    "widths": [
+     320,
+     480,
+     640,
+     854
+    ],
+    "width": 854,
+    "height": 358,
+    "color": "#382818"
+   },
+   {
+    "base": "/media/sprite-fright/6e300612",
+    "widths": [
+     320,
+     480,
+     640,
+     854
+    ],
+    "width": 854,
+    "height": 358,
+    "color": "#282818"
+   },
+   {
+    "base": "/media/sprite-fright/30855d1a",
+    "widths": [
+     320,
+     480,
+     640,
+     854
+    ],
+    "width": 854,
+    "height": 358,
+    "color": "#181808"
+   },
+   {
+    "base": "/media/sprite-fright/9d6b95f3",
+    "widths": [
+     320,
+     480,
+     640,
+     854
+    ],
+    "width": 854,
+    "height": 358,
+    "color": "#081818"
+   }
+  ],
+  "loop": null,
+  "frames": {
+   "src": "/media/sprite-fright/frames-31ff28fa.webp",
+   "columns": 10,
+   "count": 89,
+   "every": 7,
+   "width": 176,
+   "height": 74
+  },
+  "sources": [
+   {
+    "label": "1080p",
+    "height": 1080,
+    "type": "video/webm",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/76/Sprite_Fright_-_Blender_Open_Movie-full_movie.webm/Sprite_Fright_-_Blender_Open_Movie-full_movie.webm.1080p.vp9.webm"
+   },
+   {
+    "label": "480p",
+    "height": 480,
+    "type": "video/webm",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/76/Sprite_Fright_-_Blender_Open_Movie-full_movie.webm/Sprite_Fright_-_Blender_Open_Movie-full_movie.webm.480p.vp9.webm"
+   },
+   {
+    "label": "360p",
+    "height": 360,
+    "type": "video/quicktime",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/76/Sprite_Fright_-_Blender_Open_Movie-full_movie.webm/Sprite_Fright_-_Blender_Open_Movie-full_movie.webm.360p.mpeg4.mov"
+   },
+   {
+    "label": "240p",
+    "height": 240,
+    "type": "video/webm",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/76/Sprite_Fright_-_Blender_Open_Movie-full_movie.webm/Sprite_Fright_-_Blender_Open_Movie-full_movie.webm.240p.vp9.webm"
+   }
+  ]
+ },
+ {
+  "slug": "wing-it",
+  "title": "Wing It!",
+  "native": null,
+  "year": 2023,
+  "maker": "Blender Studio",
+  "synopsis": "A careful cat has a checklist for flying a home-made spaceship. A very excited dog has already pressed the button.",
+  "sound": "No dialogue",
+  "duration": 238,
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "credit": "Written and directed by Rik Schutte, Blender Studio",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:WING_IT!_-_Blender_Open_Movie-full_movie.webm",
+  "stills": [
+   {
+    "base": "/media/wing-it/4fec763a",
+    "widths": [
+     320,
+     480,
+     640,
+     854
+    ],
+    "width": 854,
+    "height": 480,
+    "color": "#282838"
+   },
+   {
+    "base": "/media/wing-it/f862e7a4",
+    "widths": [
+     320,
+     480,
+     640,
+     854
+    ],
+    "width": 854,
+    "height": 480,
+    "color": "#282848"
+   },
+   {
+    "base": "/media/wing-it/c62277ad",
+    "widths": [
+     320,
+     480,
+     640,
+     854
+    ],
+    "width": 854,
+    "height": 480,
+    "color": "#a88868"
+   },
+   {
+    "base": "/media/wing-it/688a515a",
+    "widths": [
+     320,
+     480,
+     640,
+     854
+    ],
+    "width": 854,
+    "height": 480,
+    "color": "#381818"
+   }
+  ],
+  "loop": null,
+  "frames": {
+   "src": "/media/wing-it/frames-7ed6417d.webp",
+   "columns": 10,
+   "count": 79,
+   "every": 3,
+   "width": 176,
+   "height": 100
+  },
+  "sources": [
+   {
+    "label": "1080p",
+    "height": 1080,
+    "type": "video/webm",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/38/WING_IT%21_-_Blender_Open_Movie-full_movie.webm/WING_IT%21_-_Blender_Open_Movie-full_movie.webm.1080p.vp9.webm"
+   },
+   {
+    "label": "480p",
+    "height": 480,
+    "type": "video/webm",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/38/WING_IT%21_-_Blender_Open_Movie-full_movie.webm/WING_IT%21_-_Blender_Open_Movie-full_movie.webm.480p.vp9.webm"
+   },
+   {
+    "label": "360p",
+    "height": 360,
+    "type": "video/quicktime",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/38/WING_IT%21_-_Blender_Open_Movie-full_movie.webm/WING_IT%21_-_Blender_Open_Movie-full_movie.webm.360p.mpeg4.mov"
+   },
+   {
+    "label": "240p",
+    "height": 240,
+    "type": "video/webm",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/38/WING_IT%21_-_Blender_Open_Movie-full_movie.webm/WING_IT%21_-_Blender_Open_Movie-full_movie.webm.240p.vp9.webm"
+   }
+  ]
+ },
+ {
+  "slug": "charge",
+  "title": "Charge",
+  "native": null,
+  "year": 2022,
+  "maker": "Blender Studio",
+  "synopsis": "In a frozen, ruined world, an old man breaks into a battery factory to steal a single power cell. The factory's guard does not sleep.",
+  "sound": "No dialogue",
+  "duration": 263,
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "credit": "Written and directed by Hjalti Hjálmarsson, Blender Studio",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Charge_-_Blender_Open_Movie-full_movie.webm",
+  "stills": [
+   {
+    "base": "/media/charge/7e1894a6",
+    "widths": [
+     320,
+     480,
+     640,
+     854
+    ],
+    "width": 854,
+    "height": 358,
+    "color": "#182828"
+   },
+   {
+    "base": "/media/charge/e4041588",
+    "widths": [
+     320,
+     480,
+     640,
+     854
+    ],
+    "width": 854,
+    "height": 358,
+    "color": "#080808"
+   },
+   {
+    "base": "/media/charge/465fdd43",
+    "widths": [
+     320,
+     480,
+     640,
+     854
+    ],
+    "width": 854,
+    "height": 358,
+    "color": "#181818"
+   },
+   {
+    "base": "/media/charge/64621f11",
+    "widths": [
+     320,
+     480,
+     640,
+     854
+    ],
+    "width": 854,
+    "height": 358,
+    "color": "#282828"
+   }
+  ],
+  "loop": null,
+  "frames": {
+   "src": "/media/charge/frames-915c0829.webp",
+   "columns": 10,
+   "count": 87,
+   "every": 3,
+   "width": 176,
+   "height": 74
+  },
+  "sources": [
+   {
+    "label": "1080p",
+    "height": 1080,
+    "type": "video/webm",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7a/Charge_-_Blender_Open_Movie-full_movie.webm/Charge_-_Blender_Open_Movie-full_movie.webm.1080p.vp9.webm"
+   },
+   {
+    "label": "480p",
+    "height": 480,
+    "type": "video/webm",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7a/Charge_-_Blender_Open_Movie-full_movie.webm/Charge_-_Blender_Open_Movie-full_movie.webm.480p.vp9.webm"
+   },
+   {
+    "label": "360p",
+    "height": 360,
+    "type": "video/quicktime",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7a/Charge_-_Blender_Open_Movie-full_movie.webm/Charge_-_Blender_Open_Movie-full_movie.webm.360p.mpeg4.mov"
+   },
+   {
+    "label": "240p",
+    "height": 240,
+    "type": "video/webm",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7a/Charge_-_Blender_Open_Movie-full_movie.webm/Charge_-_Blender_Open_Movie-full_movie.webm.240p.vp9.webm"
+   }
+  ]
+ },
+ {
+  "slug": "coffee-run",
+  "title": "Coffee Run",
+  "native": null,
+  "year": 2020,
+  "maker": "Blender Studio",
+  "synopsis": "One coffee too many sends a woman sprinting through her own memories, colour by colour, chasing the relationship that ended.",
+  "sound": "No dialogue",
+  "duration": 185,
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "credit": "Coffee Run by Blender Studio",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coffee_Run_-_Blender_Open_Movie-full_movie.webm",
+  "stills": [
+   {
+    "base": "/media/coffee-run/9e22aad6",
+    "widths": [
+     320,
+     480,
+     640,
+     854
+    ],
+    "width": 854,
+    "height": 358,
+    "color": "#b8d8e8"
+   },
+   {
+    "base": "/media/coffee-run/e6e63de1",
+    "widths": [
+     320,
+     480,
+     640,
+     854
+    ],
+    "width": 854,
+    "height": 358,
+    "color": "#884898"
+   },
+   {
+    "base": "/media/coffee-run/3d9f0560",
+    "widths": [
+     320,
+     480,
+     640,
+     854
+    ],
+    "width": 854,
+    "height": 358,
+    "color": "#b8d8d8"
+   },
+   {
+    "base": "/media/coffee-run/894fcdb5",
+    "widths": [
+     320,
+     480,
+     640,
+     854
+    ],
+    "width": 854,
+    "height": 358,
+    "color": "#382848"
+   }
+  ],
+  "loop": null,
+  "frames": {
+   "src": "/media/coffee-run/frames-fa663177.webp",
+   "columns": 10,
+   "count": 92,
+   "every": 2,
+   "width": 176,
+   "height": 74
+  },
+  "sources": [
+   {
+    "label": "1080p",
+    "height": 1080,
+    "type": "video/webm",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3f/Coffee_Run_-_Blender_Open_Movie-full_movie.webm/Coffee_Run_-_Blender_Open_Movie-full_movie.webm.1080p.vp9.webm"
+   },
+   {
+    "label": "480p",
+    "height": 480,
+    "type": "video/webm",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3f/Coffee_Run_-_Blender_Open_Movie-full_movie.webm/Coffee_Run_-_Blender_Open_Movie-full_movie.webm.480p.vp9.webm"
+   },
+   {
+    "label": "360p",
+    "height": 360,
+    "type": "video/quicktime",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3f/Coffee_Run_-_Blender_Open_Movie-full_movie.webm/Coffee_Run_-_Blender_Open_Movie-full_movie.webm.360p.mpeg4.mov"
+   },
+   {
+    "label": "240p",
+    "height": 240,
+    "type": "video/webm",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3f/Coffee_Run_-_Blender_Open_Movie-full_movie.webm/Coffee_Run_-_Blender_Open_Movie-full_movie.webm.240p.vp9.webm"
+   }
+  ]
+ },
+ {
+  "slug": "the-pot",
+  "title": "The Pot",
+  "native": "教育線画 ツボ",
+  "year": 1925,
+  "maker": "Sanae Yamamoto",
+  "synopsis": "A fisherman hauls up a pot instead of a catch, and something enormous climbs out of it. Drawn in ink line and silhouette, with English subtitles.",
+  "sound": "Silent",
+  "duration": 1018,
+  "licence": {
+   "name": "Public domain",
+   "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "credit": "Sanae Yamamoto, 1925",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sanae_Yamamoto-_The_Pot_(1925).ogv",
+  "stills": [
+   {
+    "base": "/media/the-pot/6bc81390",
+    "widths": [
+     301
+    ],
+    "width": 301,
+    "height": 226,
+    "color": "#181818"
+   },
+   {
+    "base": "/media/the-pot/2269977f",
+    "widths": [
+     301
+    ],
+    "width": 301,
+    "height": 226,
+    "color": "#c8c8c8"
+   },
+   {
+    "base": "/media/the-pot/10a962a5",
+    "widths": [
+     301
+    ],
+    "width": 301,
+    "height": 226,
+    "color": "#383838"
+   },
+   {
+    "base": "/media/the-pot/cd139ad6",
+    "widths": [
+     301
+    ],
+    "width": 301,
+    "height": 226,
+    "color": "#b8b8b8"
+   }
+  ],
+  "loop": null,
+  "frames": {
+   "src": "/media/the-pot/frames-030ac364.webp",
+   "columns": 10,
+   "count": 92,
+   "every": 11,
+   "width": 176,
+   "height": 132
+  },
+  "sources": [
+   {
+    "label": "360p",
+    "height": 360,
+    "type": "video/quicktime",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/56/Sanae_Yamamoto-_The_Pot_%281925%29.ogv/Sanae_Yamamoto-_The_Pot_%281925%29.ogv.360p.mpeg4.mov"
+   },
+   {
+    "label": "240p",
+    "height": 240,
+    "type": "video/webm",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/56/Sanae_Yamamoto-_The_Pot_%281925%29.ogv/Sanae_Yamamoto-_The_Pot_%281925%29.ogv.240p.vp9.webm"
+   }
+  ]
+ },
+ {
+  "slug": "momotaro-in-the-sky",
+  "title": "Momotaro in the Sky",
+  "native": "空の桃太郎",
+  "year": 1931,
+  "maker": "Yasuji Murata",
+  "synopsis": "The folk hero Momotaro trades his boat for an aeroplane and flies to the South Pole, refuelling on the backs of a turtle and a whale.",
+  "sound": "Silent",
+  "duration": 777,
+  "licence": {
+   "name": "Public domain",
+   "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "credit": "Yasuji Murata, 1931",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yasuji_Murata-_Momotaro_in_the_Sky_(1931).ogv",
+  "stills": [
+   {
+    "base": "/media/momotaro-in-the-sky/3b585189",
+    "widths": [
+     301
+    ],
+    "width": 301,
+    "height": 226,
+    "color": "#989898"
+   },
+   {
+    "base": "/media/momotaro-in-the-sky/f0344770",
+    "widths": [
+     301
+    ],
+    "width": 301,
+    "height": 226,
+    "color": "#888888"
+   },
+   {
+    "base": "/media/momotaro-in-the-sky/bd3a2ab4",
+    "widths": [
+     301
+    ],
+    "width": 301,
+    "height": 226,
+    "color": "#888888"
+   },
+   {
+    "base": "/media/momotaro-in-the-sky/4d5cd819",
+    "widths": [
+     301
+    ],
+    "width": 301,
+    "height": 226,
+    "color": "#888888"
+   }
+  ],
+  "loop": null,
+  "frames": {
+   "src": "/media/momotaro-in-the-sky/frames-88873e17.webp",
+   "columns": 10,
+   "count": 97,
+   "every": 8,
+   "width": 176,
+   "height": 100
+  },
+  "sources": [
+   {
+    "label": "360p",
+    "height": 360,
+    "type": "video/quicktime",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ed/Yasuji_Murata-_Momotaro_in_the_Sky_%281931%29.ogv/Yasuji_Murata-_Momotaro_in_the_Sky_%281931%29.ogv.360p.mpeg4.mov"
+   },
+   {
+    "label": "240p",
+    "height": 240,
+    "type": "video/webm",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ed/Yasuji_Murata-_Momotaro_in_the_Sky_%281931%29.ogv/Yasuji_Murata-_Momotaro_in_the_Sky_%281931%29.ogv.240p.vp9.webm"
+   }
+  ]
+ },
+ {
+  "slug": "the-blossom-man",
+  "title": "The Blossom Man",
+  "native": "花咲爺",
+  "year": 1928,
+  "maker": "Yasuji Murata",
+  "synopsis": "A kind old man, a jealous neighbour and a very good dog, in one of Japan's best-known folk tales.",
+  "sound": "Silent",
+  "duration": 327,
+  "licence": {
+   "name": "Public domain",
+   "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "credit": "Yasuji Murata, 1928",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yasuji_Murata-_The_Blossom_Man_(1928).ogv",
+  "stills": [
+   {
+    "base": "/media/the-blossom-man/3a3128ac",
+    "widths": [
+     301
+    ],
+    "width": 301,
+    "height": 226,
+    "color": "#181818"
+   },
+   {
+    "base": "/media/the-blossom-man/91db7c99",
+    "widths": [
+     301
+    ],
+    "width": 301,
+    "height": 226,
+    "color": "#989898"
+   },
+   {
+    "base": "/media/the-blossom-man/5c614800",
+    "widths": [
+     301
+    ],
+    "width": 301,
+    "height": 226,
+    "color": "#888888"
+   },
+   {
+    "base": "/media/the-blossom-man/706a4c90",
+    "widths": [
+     301
+    ],
+    "width": 301,
+    "height": 226,
+    "color": "#989898"
+   }
+  ],
+  "loop": null,
+  "frames": {
+   "src": "/media/the-blossom-man/frames-1d519b55.webp",
+   "columns": 10,
+   "count": 81,
+   "every": 4,
+   "width": 176,
+   "height": 100
+  },
+  "sources": [
+   {
+    "label": "360p",
+    "height": 360,
+    "type": "video/quicktime",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8d/Yasuji_Murata-_The_Blossom_Man_%281928%29.ogv/Yasuji_Murata-_The_Blossom_Man_%281928%29.ogv.360p.mpeg4.mov"
+   },
+   {
+    "label": "240p",
+    "height": 240,
+    "type": "video/webm",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8d/Yasuji_Murata-_The_Blossom_Man_%281928%29.ogv/Yasuji_Murata-_The_Blossom_Man_%281928%29.ogv.240p.vp9.webm"
+   }
+  ]
+ },
+ {
+  "slug": "my-ski-trip",
+  "title": "My Ski Trip",
+  "native": null,
+  "year": 1930,
+  "maker": "Yasuji Murata",
+  "synopsis": "A rabbit and friends take to the slopes under a laughing moon, and spend a good part of the day upside down.",
+  "sound": "Silent",
+  "duration": 559,
+  "licence": {
+   "name": "Public domain",
+   "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "credit": "Yasuji Murata, 1930",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yasuji_Murata-_My_Ski_Trip_(1930).ogv",
+  "stills": [
+   {
+    "base": "/media/my-ski-trip/8a9ce498",
+    "widths": [
+     301
+    ],
+    "width": 301,
+    "height": 226,
+    "color": "#989898"
+   },
+   {
+    "base": "/media/my-ski-trip/7cba8fcd",
+    "widths": [
+     301
+    ],
+    "width": 301,
+    "height": 226,
+    "color": "#989898"
+   },
+   {
+    "base": "/media/my-ski-trip/1bb6bcfe",
+    "widths": [
+     301
+    ],
+    "width": 301,
+    "height": 226,
+    "color": "#989898"
+   },
+   {
+    "base": "/media/my-ski-trip/00f31cde",
+    "widths": [
+     301
+    ],
+    "width": 301,
+    "height": 226,
+    "color": "#989898"
+   }
+  ],
+  "loop": null,
+  "frames": {
+   "src": "/media/my-ski-trip/frames-1fa2c71c.webp",
+   "columns": 10,
+   "count": 93,
+   "every": 6,
+   "width": 176,
+   "height": 100
+  },
+  "sources": [
+   {
+    "label": "360p",
+    "height": 360,
+    "type": "video/quicktime",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ef/Yasuji_Murata-_My_Ski_Trip_%281930%29.ogv/Yasuji_Murata-_My_Ski_Trip_%281930%29.ogv.360p.mpeg4.mov"
+   },
+   {
+    "label": "240p",
+    "height": 240,
+    "type": "video/webm",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ef/Yasuji_Murata-_My_Ski_Trip_%281930%29.ogv/Yasuji_Murata-_My_Ski_Trip_%281930%29.ogv.240p.vp9.webm"
+   }
+  ]
+ }
+]

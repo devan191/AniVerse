@@ -1,0 +1,224 @@
+[
+  {
+    "slug": "morevna",
+    "commons": "Morevna Episode 3.0.2 (English).webm",
+    "title": "Morevna",
+    "native": null,
+    "year": 2017,
+    "maker": "Morevna Project",
+    "sound": "English",
+    "synopsis": "A Russian fairy tale rebuilt as science fiction anime. Ivan is told he may open any door in the castle except one, so of course he opens it. Behind it waits a machine that has been locked away for good reason.",
+    "licence": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "credit": "Morevna Episode 3 by Morevna Project",
+    "stills": [
+      174.8,
+      146.4,
+      402.7,
+      374.2
+    ],
+    "loop": [
+      174.8,
+      6
+    ]
+  },
+  {
+    "slug": "pepper-and-carrot",
+    "commons": "Morevna Project - Pepper&Carrot (animated comic) - Episode 6 - The Potion Contest.webm",
+    "title": "Pepper & Carrot: The Potion Contest",
+    "native": null,
+    "year": 2017,
+    "maker": "Morevna Project and David Revoy",
+    "sound": "English",
+    "synopsis": "A young witch named Pepper wakes up late for a potion contest she never prepared for. Her cat, Carrot, has already improvised something, and nobody knows what it does.",
+    "licence": {
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "credit": "Directed by Nikolai Mamashev, original art and story by David Revoy",
+    "stills": [
+      34.6,
+      317.5,
+      107.5,
+      24.1
+    ]
+  },
+  {
+    "slug": "sprite-fright",
+    "commons": "Sprite Fright - Blender Open Movie-full movie.webm",
+    "title": "Sprite Fright",
+    "native": null,
+    "year": 2021,
+    "maker": "Blender Studio",
+    "sound": "English",
+    "synopsis": "Rowdy teenagers hike into a quiet wood and leave a mess behind. The small, cheerful mushroom people who live there have a firm policy on littering.",
+    "licence": {
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "credit": "Sprite Fright by Blender Studio",
+    "stills": [
+      178.5,
+      207.5,
+      34.0,
+      294.5
+    ]
+  },
+  {
+    "slug": "wing-it",
+    "commons": "WING IT! - Blender Open Movie-full movie.webm",
+    "title": "Wing It!",
+    "native": null,
+    "year": 2023,
+    "maker": "Blender Studio",
+    "sound": "No dialogue",
+    "synopsis": "A careful cat has a checklist for flying a home-made spaceship. A very excited dog has already pressed the button.",
+    "licence": {
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "credit": "Written and directed by Rik Schutte, Blender Studio",
+    "stills": [
+      155.9,
+      34.7,
+      78.5,
+      177.0
+    ]
+  },
+  {
+    "slug": "charge",
+    "commons": "Charge - Blender Open Movie-full movie.webm",
+    "title": "Charge",
+    "native": null,
+    "year": 2022,
+    "maker": "Blender Studio",
+    "sound": "No dialogue",
+    "synopsis": "In a frozen, ruined world, an old man breaks into a battery factory to steal a single power cell. The factory's guard does not sleep.",
+    "licence": {
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "credit": "Written and directed by Hjalti Hjálmarsson, Blender Studio",
+    "stills": [
+      50.2,
+      171.0,
+      110.5,
+      26.0
+    ]
+  },
+  {
+    "slug": "coffee-run",
+    "commons": "Coffee Run - Blender Open Movie-full movie.webm",
+    "title": "Coffee Run",
+    "native": null,
+    "year": 2020,
+    "maker": "Blender Studio",
+    "sound": "No dialogue",
+    "synopsis": "One coffee too many sends a woman sprinting through her own memories, colour by colour, chasing the relationship that ended.",
+    "licence": {
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "credit": "Coffee Run by Blender Studio",
+    "stills": [
+      43.8,
+      26.8,
+      137.3,
+      103.2
+    ]
+  },
+  {
+    "slug": "the-pot",
+    "commons": "Sanae Yamamoto- The Pot (1925).ogv",
+    "title": "The Pot",
+    "native": "教育線画 ツボ",
+    "year": 1925,
+    "maker": "Sanae Yamamoto",
+    "sound": "Silent",
+    "synopsis": "A fisherman hauls up a pot instead of a catch, and something enormous climbs out of it. Drawn in ink line and silhouette, with English subtitles.",
+    "licence": {
+      "name": "Public domain",
+      "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "credit": "Sanae Yamamoto, 1925",
+    "stills": [
+      381.9,
+      147.8,
+      943.4,
+      53.9
+    ],
+    "trim": 0.03,
+    "shape": 1.333
+  },
+  {
+    "slug": "momotaro-in-the-sky",
+    "commons": "Yasuji Murata- Momotaro in the Sky (1931).ogv",
+    "title": "Momotaro in the Sky",
+    "native": "空の桃太郎",
+    "year": 1931,
+    "maker": "Yasuji Murata",
+    "sound": "Silent",
+    "synopsis": "The folk hero Momotaro trades his boat for an aeroplane and flies to the South Pole, refuelling on the backs of a turtle and a whale.",
+    "licence": {
+      "name": "Public domain",
+      "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "credit": "Yasuji Murata, 1931",
+    "stills": [
+      184.2,
+      398.6,
+      470.0,
+      112.9
+    ],
+    "trim": 0.03,
+    "shape": 1.333
+  },
+  {
+    "slug": "the-blossom-man",
+    "commons": "Yasuji Murata- The Blossom Man (1928).ogv",
+    "title": "The Blossom Man",
+    "native": "花咲爺",
+    "year": 1928,
+    "maker": "Yasuji Murata",
+    "sound": "Silent",
+    "synopsis": "A kind old man, a jealous neighbour and a very good dog, in one of Japan's best-known folk tales.",
+    "licence": {
+      "name": "Public domain",
+      "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "credit": "Yasuji Murata, 1928",
+    "stills": [
+      92.4,
+      242.5,
+      302.5,
+      32.3
+    ],
+    "trim": 0.03,
+    "shape": 1.333
+  },
+  {
+    "slug": "my-ski-trip",
+    "commons": "Yasuji Murata- My Ski Trip (1930).ogv",
+    "title": "My Ski Trip",
+    "native": null,
+    "year": 1930,
+    "maker": "Yasuji Murata",
+    "sound": "Silent",
+    "synopsis": "A rabbit and friends take to the slopes under a laughing moon, and spend a good part of the day upside down.",
+    "licence": {
+      "name": "Public domain",
+      "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "credit": "Yasuji Murata, 1930",
+    "stills": [
+      30.4,
+      441.4,
+      158.4,
+      261.4
+    ],
+    "trim": 0.03,
+    "shape": 1.333
+  }
+]

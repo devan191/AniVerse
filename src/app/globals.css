@@ -1,0 +1,246 @@
+@import "tailwindcss";
+
+/*
+ * AniVerse is always dark, like a cinema. The only strong colour on a page is
+ * the colour of the anime on it: --h (hue) and --c (strength) are sampled from
+ * its poster by pipeline/pictures.ts and light everything else.
+ * They are registered as numbers so the light can fade from one title to the next.
+ */
+@property --h { syntax: "<number>"; inherits: true; initial-value: 25; }
+@property --c { syntax: "<number>"; inherits: true; initial-value: 0.16; }
+
+@theme inline {
+  --color-stage: #000;
+  --color-panel: #17171a;
+  --color-raised: #26262b;
+  --color-ink: #f5f5f7;
+  --color-soft: #a9a9b2;
+  --color-line: #34343a;
+  --color-star: #ffc83d;
+  --color-alert: #ff7a70;
+  --color-tint: var(--tint);
+  --color-glow: var(--glow);
+  --font-sans: var(--font-zen), "Zen Kaku JA", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", system-ui, sans-serif;
+  --font-title: var(--font-dela), "Zen Kaku JA", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@layer base {
+  html {
+    background: #000;
+    color: var(--color-ink);
+    color-scheme: dark;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    min-height: 100dvh;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Worked out again wherever --h or --c changes. Lightness is fixed, so text
+     in the tint always has the same contrast, whatever the artwork. */
+  :root, [data-lit] {
+    --tint: oklch(0.82 min(var(--c), 0.15) var(--h));
+    --glow: oklch(0.42 min(var(--c), 0.17) var(--h));
+    --deep: oklch(0.2 min(var(--c), 0.07) var(--h));
+  }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button, select, summary { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; }
+  ::selection { background: var(--tint); color: #000; }
+}
+
+@utility page {
+  width: min(100% - 2.5rem, 96rem);
+  margin-inline: auto;
+  @media (width >= 64rem) { width: min(100% - 7rem, 96rem); }
+}
+
+/* The heavy lettering of anime logos and magazine covers. Big titles only. */
+@utility title-type {
+  font-family: var(--font-title);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.04;
+}
+@utility heading {
+  font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+/* Skip layout and paint for sections that are far below the screen. */
+@utility offscreen {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 30rem;
+}
+
+/* See src/components/main-picture-first.tsx. */
+html[data-wait] .card-art { content-visibility: hidden; }
+
+/* ---- Buttons ---- */
+@utility button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding-inline: 1.5rem;
+  border-radius: 999px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 200ms, transform 200ms var(--ease-out);
+  &:active { transform: scale(0.97); }
+  &:disabled { opacity: 0.5; cursor: not-allowed; }
+}
+@utility button-main { background: var(--color-ink); color: #000; &:hover { background: #fff; } }
+@utility button-quiet { background: rgb(255 255 255 / 0.16); color: var(--color-ink); &:hover { background: rgb(255 255 255 / 0.26); } }
+
+/* ---- Light spilling from the artwork onto the page ---- */
+.spill {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 90rem;
+  max-height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(90% 38rem at 78% 0, color-mix(in oklab, var(--glow) 70%, transparent), transparent),
+    radial-gradient(70% 60rem at 8% 24rem, color-mix(in oklab, var(--glow) 42%, transparent), transparent);
+  transition: --h 1.1s linear, --c 1.1s linear;
+}
+
+/* ---- Title cards ---- */
+.card { position: relative; display: block; perspective: 900px; }
+.card-art {
+  position: relative;
+  aspect-ratio: 5 / 7;
+  /* Nothing inside is drawn or downloaded until the card is about to be seen. */
+  content-visibility: auto;
+  overflow: hidden;
+  border-radius: 0.8rem;
+  background: var(--deep);
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--lift, 1));
+  transition: transform 350ms var(--ease-out), box-shadow 350ms;
+}
+.card-art img { width: 100%; height: 100%; object-fit: cover; }
+/* The sheen follows the pointer, like light on a glossy print. */
+.card-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(circle at var(--px, 50%) var(--py, 0%), rgb(255 255 255 / 0.32), transparent 55%);
+  transition: opacity 300ms;
+}
+.card-more {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 4.5rem 0.9rem 0.9rem;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.88) 45%);
+  opacity: 0;
+  translate: 0 0.75rem;
+  transition: opacity 250ms, translate 350ms var(--ease-out);
+}
+@media (hover: hover) {
+  .card:hover { z-index: 2; }
+  .card:hover .card-art { --lift: 1.07; box-shadow: 0 1.2rem 3.5rem -0.4rem var(--glow), 0 0 0 1.5px color-mix(in oklab, var(--tint) 65%, transparent); }
+  .card:hover .card-art::after { opacity: 1; }
+  .card:hover .card-more { opacity: 1; translate: 0 0; }
+}
+.card:focus-visible { outline: none; }
+.card:focus-visible .card-art { --lift: 1.05; outline: 3px solid var(--color-ink); outline-offset: 3px; }
+.card:focus-visible .card-more { opacity: 1; translate: 0 0; }
+
+/* ---- Shelves that slide sideways ---- */
+.shelf {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--col, clamp(9rem, 13.2vw, 13.5rem));
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  /* Room for a card to grow and glow without being cut off. */
+  padding: 1.25rem var(--edge) 2.25rem;
+  margin-block: -1.25rem -2.25rem;
+  scroll-padding-inline: var(--edge);
+  --edge: max(1.25rem, (100vw - 96rem) / 2);
+  @media (width >= 64rem) { --edge: max(3.5rem, (100vw - 96rem) / 2); }
+}
+.shelf::-webkit-scrollbar { display: none; }
+.shelf > * { scroll-snap-align: start; }
+
+/* ---- Opening carousel ---- */
+.hero-art { mask-image: linear-gradient(#000 55%, transparent 99%); }
+.hero-slide { transition: opacity 900ms, visibility 900ms; }
+.hero-slide[data-on="false"] { opacity: 0; visibility: hidden; }
+/* The first picture starts enlarged and later ones grow from their real size. Browsers count an
+   enlarged picture as bigger, so a later slide is never mistaken for the page's main picture. */
+.hero-slide[data-on="true"] .hero-art { animation: approach 9s linear both; }
+.hero-first .hero-slide[data-on="true"] .hero-art { animation-name: drift; }
+.hero-slide[data-on="true"] .hero-copy > * { animation: arrive 700ms var(--ease-out) both; }
+.hero-slide[data-on="true"] .hero-copy > :nth-child(2) { animation-delay: 70ms; }
+.hero-slide[data-on="true"] .hero-copy > :nth-child(3) { animation-delay: 140ms; }
+.hero-slide[data-on="true"] .hero-copy > :nth-child(4) { animation-delay: 210ms; }
+.hero-first .hero-slide[data-on="true"] .hero-copy > * { animation: none; }
+@keyframes approach { to { scale: 1.05; } }
+@keyframes drift { from { scale: 1.08; } to { scale: 1; } }
+@keyframes arrive { from { opacity: 0; translate: 0 1.5rem; } }
+@keyframes fill { from { scale: 0 1; } }
+
+.scrim {
+  background:
+    linear-gradient(to top, transparent, rgb(0 0 0 / 0.75) 24%, transparent 64%),
+    linear-gradient(to right, rgb(0 0 0 / 0.82), rgb(0 0 0 / 0.35) 45%, transparent 70%);
+  mask-image: linear-gradient(#000 70%, transparent);
+}
+
+/* ---- Player range input ---- */
+.scrub { appearance: none; width: 100%; height: 1.75rem; background: none; cursor: pointer; }
+.scrub::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--color-ink) var(--played), transparent var(--played)), linear-gradient(to right, rgb(255 255 255 / 0.55) var(--loaded), rgb(255 255 255 / 0.25) var(--loaded)); }
+.scrub::-moz-range-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--color-ink) var(--played), transparent var(--played)), linear-gradient(to right, rgb(255 255 255 / 0.55) var(--loaded), rgb(255 255 255 / 0.25) var(--loaded)); }
+.scrub::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; margin-top: -6px; border-radius: 50%; background: var(--color-ink); }
+.scrub::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: var(--color-ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 1ms !important; animation: none !important; scroll-behavior: auto !important; }
+  .card-art { transform: none !important; }
+}
+
+/* ---- Bars: clear over artwork, solid enough to read once content passes under ---- */
+.bar { background: rgb(12 12 14 / 0.82); backdrop-filter: blur(20px) saturate(1.6); }
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgb(12 12 14 / 0.82);
+  backdrop-filter: blur(20px) saturate(1.6);
+}
+@supports (animation-timeline: scroll()) {
+  .site-header::before { opacity: 0; animation: show-bar linear both; animation-timeline: scroll(root); animation-range: 1rem 9rem; }
+}
+@keyframes show-bar { to { opacity: 1; } }
+@media (prefers-reduced-transparency: reduce) {
+  .bar, .site-header::before { background: #0c0c0e; backdrop-filter: none; }
+}
+
+@utility field {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid rgb(255 255 255 / 0.28);
+  border-radius: 0.75rem;
+  background: rgb(0 0 0 / 0.35);
+  color: var(--color-ink);
+  font-weight: 400;
+  &::placeholder { color: var(--color-soft); }
+  &:hover { border-color: rgb(255 255 255 / 0.5); }
+}
