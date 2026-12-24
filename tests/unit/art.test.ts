@@ -1,7 +1,8 @@
+import sharp from "sharp";
 import { afterEach, expect, it, vi } from "vitest";
 import { GET } from "@/app/art/[...path]/route";
 
-const ask = (path: string) => GET(new Request("https://site.test/art", { headers: { cookie: "session=secret" } }), { params: Promise.resolve({ path: path.split("/") }) });
+const ask = (path: string, query = "") => GET(new Request(`https://site.test/art${query}`, { headers: { cookie: "session=secret" } }), { params: Promise.resolve({ path: path.split("/") }) });
 const kitsu = (answer: Response | Error) => vi.spyOn(globalThis, "fetch").mockImplementation(async () => { if (answer instanceof Error) throw answer; return answer; });
 afterEach(() => vi.restoreAllMocks());
 
@@ -29,4 +30,15 @@ it("never keeps a failure, or anything that is not a picture", async () => {
     expect([status, headers.get("cache-control")]).toEqual([502, "no-store"]);
     vi.restoreAllMocks();
   }
+});
+
+it("makes the small size for lists, and no other", async () => {
+  const poster = await sharp({ create: { width: 284, height: 402, channels: 3, background: "#884422" } }).jpeg().toBuffer();
+  const fetched = kitsu(new Response(new Uint8Array(poster), { headers: { "content-type": "image/jpeg" } }));
+  const answer = await ask("anime/1/small.jpg", "?w=160");
+  const { width, format } = await sharp(await answer.arrayBuffer()).metadata();
+  expect([width, format, answer.headers.get("content-type")]).toEqual([160, "webp", "image/webp"]);
+  fetched.mockClear();
+  expect((await ask("anime/1/small.jpg", "?w=5000")).status).toBe(404);
+  expect(fetched).not.toHaveBeenCalled();
 });
