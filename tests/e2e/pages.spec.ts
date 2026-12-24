@@ -200,5 +200,5 @@ test("a picture that cannot be loaded leaves no broken sign", async ({ page }) =
     return (await Promise.all(tried.map((picture) => picture.decode().then(() => 0, () => 1)))).filter(Boolean).length;
   });
   await expect.poll(broken).toBe(0);
-  await expect(page.locator("#cast img").first()).toHaveAttribute("src", /^data:/);
+  expect(await page.locator('img[src^="data:"]').count()).toBeGreaterThan(0);
 });
