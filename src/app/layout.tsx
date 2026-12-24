@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#000000", viewportFit: "cover" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
-  preconnect(MEDIA_HOST);
+  if (MEDIA_HOST.startsWith("https:")) preconnect(MEDIA_HOST);
   return (
     // MainPictureFirst marks this element before React arrives.
     <html lang="en" className={`${zen.variable} ${dela.variable}`} suppressHydrationWarning>

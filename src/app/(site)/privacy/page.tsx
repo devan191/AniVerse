@@ -37,7 +37,7 @@ export default function Privacy() {
       </Part>
       <Part title="Who else is involved">
         <p>
-          Posters and stills load from Kitsu, trailers from YouTube once you press play, and films from Wikimedia Commons. As with any website, they see your network address when that happens.
+          Trailers load from YouTube once you press play, and films from Wikimedia Commons. As with any website, they see your network address when that happens. Posters and stills are Kitsu’s, but reach you through our own server, so Kitsu does not see you.
           The companies that run our server, database and mail handle data for us. We do not sell or give your data to anyone else.
         </p>
       </Part>

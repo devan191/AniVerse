@@ -2,10 +2,12 @@ import type { CSSProperties } from "react";
 import type { Anime, Color } from "./types";
 
 /**
- * Artwork is loaded from Kitsu's servers. We keep only links to it, in one
- * place, so moving to another source later means changing this file.
+ * Artwork comes from Kitsu. We keep only links to it, in one place, so moving to
+ * another source later means changing this file. On Vercel, next.config.ts sends
+ * it through /art, where copies are kept near each visitor.
  */
-export const MEDIA_HOST = "https://media.kitsu.app";
+export const KITSU = "https://media.kitsu.app";
+export const MEDIA_HOST = process.env.ART ?? KITSU;
 export const mediaUrl = (path: string) => `${MEDIA_HOST}/${path}`;
 
 export const posterSet = ([small, medium, large]: Anime["poster"]) =>

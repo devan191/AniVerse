@@ -12,6 +12,9 @@ const config: NextConfig = {
     // Keeps each version of the site from reading what an older one has cached.
     BUILD: process.env.VERCEL_GIT_COMMIT_SHA ?? Date.now().toString(36),
     ...(site && { NEXT_PUBLIC_SITE_URL: site }),
+    // Kitsu's server can be far from the visitor, so on Vercel pictures pass through /art, where its network keeps
+    // nearby copies. Elsewhere they come straight from Kitsu.
+    ...(process.env.VERCEL && { ART: "/art" }),
   },
   serverExternalPackages: ["@electric-sql/pglite", "postgres"],
   // The stylesheet is small. Sending it inside the page saves a round trip
