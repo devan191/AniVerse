@@ -29,8 +29,8 @@ jobs:
       SYNC_SECRET: ${{ secrets.SYNC_SECRET }}
       SITE_URL: ${{ vars.SITE_URL }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with: { node-version: 22, cache: npm }
       - run: npm ci
       # Without this check a missing secret would fill a database that disappears with the job.
