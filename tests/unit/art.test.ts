@@ -1,6 +1,9 @@
+import { readFileSync } from "node:fs";
+import { zstdDecompressSync } from "node:zlib";
 import sharp from "sharp";
 import { afterEach, expect, it, vi } from "vitest";
 import { GET } from "@/app/art/[...path]/route";
+import { isPicture } from "@/lib/media";
 
 const ask = (path: string, query = "") => GET(new Request(`https://site.test/art${query}`, { headers: { cookie: "session=secret" } }), { params: Promise.resolve({ path: path.split("/") }) });
 const kitsu = (answer: Response | Error) => vi.spyOn(globalThis, "fetch").mockImplementation(async () => { if (answer instanceof Error) throw answer; return answer; });
@@ -41,4 +44,15 @@ it("makes the small size for lists, and no other", async () => {
   fetched.mockClear();
   expect((await ask("anime/1/small.jpg", "?w=5000")).status).toBe(404);
   expect(fetched).not.toHaveBeenCalled();
+});
+
+it("accepts every picture in the catalogue", () => {
+  const found: string[] = [];
+  const walk = (value: unknown) => {
+    if (typeof value === "string") { if (/^\w+\/\S+\.\w{3,4}$/.test(value)) found.push(value); }
+    else if (value && typeof value === "object") Object.values(value).forEach(walk);
+  };
+  walk(JSON.parse(zstdDecompressSync(readFileSync("data/catalogue.json.zst")).toString()));
+  expect(found.length).toBeGreaterThan(40_000);
+  expect(found.filter((path) => !isPicture(path)).slice(0, 10)).toEqual([]);
 });

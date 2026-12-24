@@ -190,3 +190,15 @@ test("a click on a slow page is answered at once", async ({ page }) => {
   await expect(page).toHaveURL(/\/browse$/);
   await expect(page.locator(".going")).toHaveCount(0);
 });
+
+test("a picture that cannot be loaded leaves no broken sign", async ({ page }) => {
+  await page.route("https://media.kitsu.app/**", (route) => route.fulfill({ status: 404, body: "" }));
+  await page.goto("/title/steins-gate");
+  await page.locator("#cast").scrollIntoViewIfNeeded();
+  const broken = () => page.evaluate(async () => {
+    const tried = [...document.images].filter((picture) => picture.currentSrc && picture.complete);
+    return (await Promise.all(tried.map((picture) => picture.decode().then(() => 0, () => 1)))).filter(Boolean).length;
+  });
+  await expect.poll(broken).toBe(0);
+  await expect(page.locator("#cast img").first()).toHaveAttribute("src", /^data:/);
+});

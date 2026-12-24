@@ -10,11 +10,15 @@ export const KITSU = "https://media.kitsu.app";
 export const MEDIA_HOST = process.env.ART ?? KITSU;
 export const mediaUrl = (path: string) => `${MEDIA_HOST}/${path}`;
 
-/** A poster for lists, 160 pixels wide. Kitsu's smallest is 284 and five times the size, so /art makes this one. */
-export const thumbUrl = (path: string) => (MEDIA_HOST === KITSU ? mediaUrl(path) : `${mediaUrl(path)}?w=160`);
+/** What /art passes on. Kitsu files older pictures under "episodes" and "characters", newer ones under "episode" and "character". */
+export const isPicture = (path: string) => /^(anime|characters?|episodes?)\/[\w./-]+\.(jpe?g?|png|webp|gif)$/i.test(path) && !path.includes("..");
+
+/** Smaller sizes made by /art, because Kitsu's own are far larger than lists, cast and episodes need. */
+export const WIDTHS = { list: 160, person: 360, episode: 640 } as const;
+export const sizedUrl = (path: string, use: keyof typeof WIDTHS) => (MEDIA_HOST === KITSU ? mediaUrl(path) : `${mediaUrl(path)}?w=${WIDTHS[use]}`);
 
 export const posterSet = ([small, medium, large]: Anime["poster"]) =>
-  `${MEDIA_HOST === KITSU ? "" : `${thumbUrl(small)} 160w, `}${mediaUrl(small)} 284w, ${mediaUrl(medium)} 390w, ${mediaUrl(large)} 550w`;
+  `${MEDIA_HOST === KITSU ? "" : `${sizedUrl(small, "list")} 160w, `}${mediaUrl(small)} 284w, ${mediaUrl(medium)} 390w, ${mediaUrl(large)} 550w`;
 export const coverSet = ([small, large]: NonNullable<Anime["cover"]>) =>
   `${mediaUrl(small)} 1680w, ${mediaUrl(large)} 3360w`;
 

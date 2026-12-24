@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDetails, getSimilar } from "@/lib/catalog";
 import { compact, day, episodeCount, month, typeName } from "@/lib/format";
-import { coverSet, lit, mediaUrl, posterSet } from "@/lib/media";
+import { coverSet, lit, mediaUrl, posterSet, sizedUrl } from "@/lib/media";
 import type { Anime, AnimeDetails } from "@/lib/types";
 import { CommunityProvider, ListPicker, RateStars } from "./community";
 import { Discussion } from "./discussion";
@@ -114,7 +114,7 @@ export async function AnimePage({ title }: { title: Anime }) {
               {details.cast.map((person) => (
                 <li key={person.name}>
                   { }
-                  <img src={mediaUrl(person.image!)} alt="" width={225} height={320} loading="lazy" decoding="async" className="aspect-[4/5] w-full rounded-xl bg-(--deep) object-cover object-top" />
+                  <img src={sizedUrl(person.image!, "person")} alt="" width={225} height={320} loading="lazy" decoding="async" className="aspect-[4/5] w-full rounded-xl bg-(--deep) object-cover object-top" />
                   <p className="mt-2.5 leading-tight font-bold">{person.name}</p>
                   {person.ja && <p className="mt-1 text-sm leading-snug text-soft">{person.ja}<span className="sr-only">, Japanese voice</span></p>}
                   {person.en && <p className="text-sm leading-snug text-soft">{person.en} <span className="text-ink/80">(English)</span></p>}

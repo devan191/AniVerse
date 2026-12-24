@@ -9,7 +9,7 @@ import {
 import byHand from "../../content/featured.json";
 import { getFilms } from "./films";
 import { fold, typeName } from "./format";
-import { thumbUrl } from "./media";
+import { sizedUrl } from "./media";
 import type { Anime, AnimeDetails, AnimeType, Color, Genre, Related } from "./types";
 
 /**
@@ -269,7 +269,7 @@ export async function search(query: string, size = 8) {
   const rows = await (await getDb())
     .select({ slug: card.slug, title: card.title, native: card.native, year: card.year, poster: card.poster, score: card.score, type: card.type, rank })
     .from(card).where(at(q)).orderBy(desc(rank), byPopularity).limit(size);
-  const titles = rows.map((t) => ({ ...t, poster: thumbUrl(t.poster[0]!), type: typeName(t.type), playable: false }));
+  const titles = rows.map((t) => ({ ...t, poster: sizedUrl(t.poster[0]!, "list"), type: typeName(t.type), playable: false }));
   const films = getFilms().map((f) => ({
     slug: f.slug, title: f.title, native: f.native, year: f.year as number | null, poster: `${f.stills[0]!.base}-320.webp`,
     score: null as number | null, type: "Free film", playable: true, rank: matches(`\n${fold(f.title)}\n${fold(f.native ?? "")}\n`, q),
