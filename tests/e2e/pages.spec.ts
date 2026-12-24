@@ -147,3 +147,32 @@ test("a filter chosen before the page is ready still counts", async ({ page }) =
   await expect(page).toHaveURL(/genre=Mecha/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Mecha anime");
 });
+
+for (const path of ["/", "/title/steins-gate", "/title/monster", "/calendar"]) {
+  test(`${path} stays still when the lettering arrives late`, async ({ page }) => {
+    const waiting: (() => void)[] = [];
+    let late = true;
+    await page.route(/\.woff2/, async (route) => {
+      if (late) await new Promise<void>((resolve) => waiting.push(resolve));
+      await route.continue();
+    });
+    await page.addInitScript(() => {
+      const seen = window as unknown as { moved: { by: number; what: string }[] };
+      seen.moved = [];
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries() as (PerformanceEntry & { value: number; sources: { node: Node | null }[] })[])
+          seen.moved.push({ by: entry.value, what: entry.sources.map(({ node }) => node?.textContent?.trim().slice(0, 40)).join(" / ") });
+      }).observe({ type: "layout-shift", buffered: true });
+    });
+    await page.goto(path, { waitUntil: "domcontentloaded" });
+    await expect(page.locator("h1")).toBeVisible();
+    await page.waitForTimeout(700);
+    late = false;
+    waiting.forEach((go) => go());
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(500);
+    const moved = await page.evaluate(() => (window as unknown as { moved: { by: number; what: string }[] }).moved);
+    expect(waiting.length).toBeGreaterThan(0);
+    expect(moved.reduce((sum, { by }) => sum + by, 0), JSON.stringify(moved)).toBeLessThan(0.05);
+  });
+}

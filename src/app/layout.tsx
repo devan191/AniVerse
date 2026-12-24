@@ -8,6 +8,7 @@ import { MEDIA_HOST } from "@/lib/media";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
+// The stand-ins shown until these arrive are in globals.css, one for each weight.
 const zen = localFont({
   src: [
     { path: "./fonts/zen-latin-400.woff2", weight: "400" },
@@ -16,9 +17,10 @@ const zen = localFont({
   ],
   variable: "--font-zen",
   display: "swap",
+  adjustFontFallback: false,
 });
 
-const dela = localFont({ src: "./fonts/dela-latin.woff2", variable: "--font-dela", display: "swap" });
+const dela = localFont({ src: "./fonts/dela-latin.woff2", variable: "--font-dela", display: "swap", adjustFontFallback: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

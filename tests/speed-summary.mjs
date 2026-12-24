@@ -21,6 +21,11 @@ const heads = ["Page", "Score", "First paint", "Largest paint", "Blocking", "Shi
 const table = [heads, heads.map(() => "---"), ...rows].map((row) => `| ${row.join(" | ")} |`).join("\n");
 console.log(table);
 
+// What moved on each page, so that a jump can be traced from here.
+for (const [path, [run]] of pages)
+  for (const { node, score } of run.audits["layout-shifts"]?.details?.items?.slice(0, 3) ?? [])
+    if (score > 0.01) console.log(`${process.env.GITHUB_ACTIONS ? "::notice title=Moved::" : ""}${path} ${score.toFixed(3)} ${node?.selector} "${(node?.nodeLabel ?? "").slice(0, 60).replaceAll("\n", " ")}"`);
+
 if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${table}\n`);
 if (process.env.GITHUB_ACTIONS) console.log(`::notice title=Speed::${table.replaceAll("\n", "%0A")}`);
 for (const { level, passed, url, auditId, auditProperty, actual, expected, values } of existsSync(`${folder}/assertion-results.json`) ? read("assertion-results.json") : [])

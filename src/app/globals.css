@@ -9,6 +9,17 @@
 @property --h { syntax: "<number>"; inherits: true; initial-value: 25; }
 @property --c { syntax: "<number>"; inherits: true; initial-value: 0.16; }
 
+/* Stand-ins until our own lettering arrives, sized so that every line keeps its length and nothing on the page moves.
+   Measured on the site's own text, weight by weight. Android has Roboto; almost everything else has Arial or its twin, Liberation Sans. */
+@font-face { font-family: "Zen Arial"; font-weight: 400; src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans"), local("Arimo"); size-adjust: 96.9%; ascent-override: 119.7%; descent-override: 29.7%; line-gap-override: 0%; }
+@font-face { font-family: "Zen Arial"; font-weight: 700; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"), local("Arimo Bold"); size-adjust: 91.8%; ascent-override: 126.4%; descent-override: 31.4%; line-gap-override: 0%; }
+@font-face { font-family: "Zen Arial"; font-weight: 900; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"), local("Arimo Bold"); size-adjust: 90.8%; ascent-override: 127.8%; descent-override: 31.7%; line-gap-override: 0%; }
+@font-face { font-family: "Zen Roboto"; font-weight: 400; src: local("Roboto"), local("Roboto-Regular"); size-adjust: 97.2%; ascent-override: 119.3%; descent-override: 29.6%; line-gap-override: 0%; }
+@font-face { font-family: "Zen Roboto"; font-weight: 700; src: local("Roboto Bold"), local("Roboto-Bold"); size-adjust: 97.5%; ascent-override: 119.0%; descent-override: 29.5%; line-gap-override: 0%; }
+@font-face { font-family: "Zen Roboto"; font-weight: 900; src: local("Roboto Black"), local("Roboto-Black"); size-adjust: 95.7%; ascent-override: 121.2%; descent-override: 30.1%; line-gap-override: 0%; }
+@font-face { font-family: "Dela Arial"; font-weight: 400; src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans"), local("Arimo"); size-adjust: 133.5%; ascent-override: 86.9%; descent-override: 21.6%; line-gap-override: 0%; }
+@font-face { font-family: "Dela Roboto"; font-weight: 400; src: local("Roboto"), local("Roboto-Regular"); size-adjust: 133.8%; ascent-override: 86.7%; descent-override: 21.5%; line-gap-override: 0%; }
+
 @theme inline {
   --color-stage: #000;
   --color-panel: #17171a;
@@ -20,8 +31,8 @@
   --color-alert: #ff7a70;
   --color-tint: var(--tint);
   --color-glow: var(--glow);
-  --font-sans: var(--font-zen), "Zen Kaku JA", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", system-ui, sans-serif;
-  --font-title: var(--font-dela), "Zen Kaku JA", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+  --font-sans: var(--font-zen), "Zen Arial", "Zen Roboto", "Zen Kaku JA", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", system-ui, sans-serif;
+  --font-title: var(--font-dela), "Dela Arial", "Dela Roboto", "Zen Kaku JA", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
