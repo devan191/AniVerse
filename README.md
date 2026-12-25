@@ -73,7 +73,7 @@ What airs on each day of this week, and what is coming in the next months.
 <td width="50%" valign="top">
 <img src="docs/images/episodes.webp" alt="Episodes and characters of Chainsaw Man.">
 <br><b>Episodes and cast</b><br>
-More than 77,000 episodes with dates, and characters with their Japanese and English voices.
+More than 77,000 episodes with dates, and characters with their voice actors where they are known.
 </td>
 <td width="50%" valign="top">
 <img src="docs/images/search.webp" alt="Searching for fate stay night.">
@@ -103,31 +103,24 @@ are watching. Reports, a moderators' page and community rules keep it friendly.
 Pages are built ahead and kept close to visitors. A separate updater looks for news and rebuilds only the pages that changed.
 
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph sources [" Open sources "]
-    direction TB
-    K[Kitsu]
-    O[anime-offline-database]
-    W[Wikidata]
-    A[Anime News Network]
+    direction LR
+    K[Kitsu] ~~~ O[anime-offline-database] ~~~ W[Wikidata] ~~~ A[Anime News Network]
   end
-  subgraph actions [" GitHub Actions "]
-    S["Updater<br/>every 3 hours, and once a day"]
-  end
-  subgraph vercel [" Vercel "]
-    C[("CDN<br/>pages and artwork")]
-    N["Next.js 16<br/>React Server Components"]
-  end
+  S["Updater on GitHub Actions<br/>every 3 hours, and once a day"]
   D[("PostgreSQL<br/>on Neon")]
+  N["Next.js 16 on Vercel<br/>React Server Components"]
+  C[("CDN<br/>pages and artwork")]
   V((Visitor))
 
   sources --> S
   S -- "only what changed" --> D
   S -- "which pages are old" --> N
-  V <--> C
-  C <-- "not kept yet" --> N
+  D <--> N
+  N -- "new pages" --> C
+  C --> V
   V -- "ratings, reviews, lists" --> N
-  N <--> D
 
   classDef hot fill:#ff4a2e,stroke:#ff4a2e,color:#000
   classDef cool fill:#17171a,stroke:#ffc83d,color:#f5f5f7
@@ -163,7 +156,7 @@ How it got there, with before and after, is in the [performance notes](docs/PERF
 
 ### Built with
 
-| | |
+| Part | Tools |
 | --- | --- |
 | **Interface** | Next.js 16, React 19, TypeScript, Tailwind CSS 4 |
 | **Data** | PostgreSQL on Neon, Drizzle ORM, Zod. PGlite runs a real PostgreSQL inside the app for development and tests |
