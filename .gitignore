@@ -17,3 +17,6 @@ next-env.d.ts
 # Local film copies for development
 /public/video/
 /.data/
+
+# Editor settings of whoever works on it
+/.claude/

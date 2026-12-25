@@ -11,7 +11,8 @@ flowchart LR
   S -->|what changed| D[(PostgreSQL)]
   S -->|which pages| N[Next.js]
   V[Visitor] -->|pages| C[CDN cache] --> N
-  V -->|artwork| M[Kitsu media host]
+  V -->|artwork| C
+  N -->|artwork not kept yet| M[Kitsu media host]
   V -->|trailers| Y[YouTube player]
   V -->|ratings, reviews, comments| N
   N --> D
